@@ -39,7 +39,8 @@ use crate::hid::{HidColl, HidDev};
 use crate::util::{Deadline, hex4};
 
 const VID: u16 = 0x1B1C;
-const RECEIVERS: [u16; 8] = [0x0A64, 0x0A62, 0x0A3E, 0x0A3D, 0x0A97, 0x2A08, 0x0A6B, 0x0A42];
+// 2A12: VOID v2 MAX Wireless receiver (same Bragi GET as the Void Wireless v2 on 2A08).
+const RECEIVERS: [u16; 9] = [0x0A64, 0x0A62, 0x0A3E, 0x0A3D, 0x0A97, 0x2A08, 0x0A6B, 0x0A42, 0x2A12];
 const TARGET_RECEIVER: u8 = 0x08;
 const TARGET_HEADSET: u8 = 0x09;
 pub const PROP_BATTERY: u8 = 0x0F;
@@ -184,6 +185,7 @@ fn headset_base(pid: u16) -> DeviceStatus {
             0x0A42 => "Corsair Virtuoso RGB Wireless".into(),
             0x0A97 => "Corsair HS80 MAX Wireless".into(),
             0x2A08 => "Corsair Void Wireless v2".into(),
+            0x2A12 => "Corsair VOID v2 MAX Wireless".into(),
             0x0A6B => "Corsair HS80 RGB Wireless".into(),
             _ => "Corsair wireless headset".into(),
         },
